@@ -1,4 +1,4 @@
-# Breathe Appe 
+# Breathe App
 
 ## What it is
 A browser-based guided breathwork visual for diaphragmatic (belly) breathing.
@@ -33,38 +33,17 @@ so changing durations live never jumps.
 - Guide text at the bottom: phase word (Inhale / Hold / Exhale / Rest), a number that COUNTS UP each second (1..N), and a thin progress bar.
 
 ## Particle states
-0 Drawn in: spawned around the mouth during the first 70% of the inhale.
-  Curves inward to M (random bow), descends to the trachea split, then travels
-  to its home point. 42% go to the belly, 29% to each lung.
-1 Pooled: sits at its home point (scaled live by fill), with a tiny circular
-  micro-orbit plus noise wobble. Released at a random moment in the first 65%
-  of the exhale (everything left is released at Rest).
+0 Drawn in: spawned around the mouth during the first 70% of the inhale. Curves inward to M (random bow), descends to the trachea split, then travels to its home point. 42% go to the belly, 29% to each lung.
+1 Pooled: sits at its home point (scaled live by fill), with a tiny circular micro-orbit plus noise wobble. Released at a random moment in the first 65% of the exhale (everything left is released at Rest).
 2 Rising: travels back to the center line and up to the mouth.
-3 Plume: free particle leaving the mouth. Upward jet that decays slowly, plus
-  constant gentle lift. Anisotropic turbulence: horizontal curl is scaled down
-  by "Side sway" and grows with age. Gentle cone spread ("Plume width").
-  Lifetime 3.5–6 s.
-4 Ambient mote: faint drifting sparkles across the whole screen.
-Motion of guided states (0–2) eases toward a moving target point, so it is
-always continuous.
+3 Plume: free particle leaving the mouth. Upward jet that decays slowly, plus constant gentle lift. Anisotropic turbulence: horizontal curl is scaled down by "Side sway" and grows with age. Gentle cone spread ("Plume width"). Lifetime 3.5–6 s.
+4 Ambient mote: faint drifting sparkles across the whole screen. Motion of guided states (0–2) eases toward a moving target point, so it is always continuous.
 
 ## Rendering pipeline (per frame)
-1. Mist buffer (half resolution): advect the previous frame (move it along the
-   wind plus a curl-noise field), let it fade, then add soft gaussian point
-   sprites for the particles.
-2. Trail buffer (full resolution, with mipmaps): advect weakly and fade
-   ("Trail length"), then draw each particle as a 1 px additive LINE from its
-   previous to its current position. This makes the silky strands. Mipmaps
-   are regenerated each frame for a cheap bloom.
-3. Composite: strands + mipmap glow + mist (modulated by fbm noise detail) +
-   body glow, then soft tone mapping (1 - exp(-x)), warm tint, vignette and
-   dither.
-   Body glow: a lung-shaped mask (canvas-drawn texture, blurred via mipmaps)
-   that brightens and expands with fill; a glowing diaphragm dome line with a
-   darker band around it so it stays readable when full; a soft abdomen shape.
-4. Sparkle points drawn additively on top (twinkling).
-Air above the mouth stays still until the exhale begins, and air inside the
-body barely moves, so nothing seems to escape during Hold.
+1. Mist buffer (half resolution): advect the previous frame (move it along the wind plus a curl-noise field), let it fade, then add soft gaussian point sprites for the particles.
+2. Trail buffer (full resolution, with mipmaps): advect weakly and fade ("Trail length"), then draw each particle as a 1 px additive LINE from its previous to its current position. This makes the silky strands. Mipmaps are regenerated each frame for a cheap bloom.
+3. Composite: strands + mipmap glow + mist (modulated by fbm noise detail) + body glow, then soft tone mapping (1 - exp(-x)), warm tint, vignette and dither. Body glow: a lung-shaped mask (canvas-drawn texture, blurred via mipmaps) that brightens and expands with fill; a glowing diaphragm dome line with a darker band around it so it stays readable when full; a soft abdomen shape.
+4. Sparkle points drawn additively on top (twinkling). Air above the mouth stays still until the exhale begins, and air inside the body barely moves, so nothing seems to escape during Hold.
 
 ## Controls (panel hidden by default; "Controls" button top right)
 Pattern; Tint (Warm default, Ember, Frost, White); Guide text show/hide;
