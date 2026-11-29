@@ -1,1 +1,91 @@
-# breathe
+# Breathe Appe 
+
+## What it is
+A browser-based guided breathwork visual for diaphragmatic (belly) breathing.
+A warm, glowing "breath" made of silky light strands, mist and sparkles is drawn in at the mouth, fills the lungs and belly, is held, then rises out as a plume.
+Aesthetic reference: stock "wind / breath trail" vector art — soft white/warm strands with additive glow on near-black. Must feel natural and never loop.
+
+Source: one self-contained index.html (~25 KB), no libraries, no build step.
+
+## Tech stack
+- Raw WebGL2 + vanilla JS (no Three.js). Falls back from RGBA16F render targets (EXT_color_buffer_float) to RGBA8.
+- CPU particle simulation (up to 7000 particles) driven by 3D simplex noise. Organic motion uses curl noise: the curl of a noise potential, which gives
+  swirling, divergence-free flow.
+- GPU: GLSL simplex noise (Ashima/McEwan) for mist advection and texture.
+
+## Coordinate system
+World units: y from -1 (bottom) to 1 (top); x from -A to A, where A = aspect (width/height). Layout is centered on x = 0.
+- Mouth M = (0, 0), the exact screen center.
+- Trachea split ≈ (0, -0.1).
+- Lungs: two hand-made polygons (LUNG_R, mirrored LUNG_L with a heart notch), apex ≈ y -0.02, base ≈ y -0.36, x ≈ ±0.05 to ±0.28.
+- Diaphragm: dome y(x) = dCur - 0.07*(x/0.27)^2. dCur goes from -0.33 (empty) to -0.41 (full).
+- Belly/abdomen: region from just under the diaphragm to y = -0.66; half-width
+  ≈ 0.21 with a rounded bottom; widens about 12% when full.
+
+## Breath cycle
+Phases: Inhale, Hold, Exhale, Rest. Durations come from patterns:
+Box 4·4·4·4, 4·7·8, Coherent 5.5/5.5, Long exhale 4·6, or custom sliders.
+Phases with zero length are skipped. Phase progress is stored as a fraction,
+so changing durations live never jumps.
+- fill (0–1): eases up during the inhale, 1 during the hold, eases down during the exhale, 0 during the rest. Lungs and belly fill AT THE SAME TIME.
+- The diaphragm drops with fill; lungs stretch down 23.5% from the apex and widen 6%; the belly is pushed down and widens.
+- Timing is exact: all inhaled air passes the mouth before the inhale ends.
+- Guide text at the bottom: phase word (Inhale / Hold / Exhale / Rest), a number that COUNTS UP each second (1..N), and a thin progress bar.
+
+## Particle states
+0 Drawn in: spawned around the mouth during the first 70% of the inhale.
+  Curves inward to M (random bow), descends to the trachea split, then travels
+  to its home point. 42% go to the belly, 29% to each lung.
+1 Pooled: sits at its home point (scaled live by fill), with a tiny circular
+  micro-orbit plus noise wobble. Released at a random moment in the first 65%
+  of the exhale (everything left is released at Rest).
+2 Rising: travels back to the center line and up to the mouth.
+3 Plume: free particle leaving the mouth. Upward jet that decays slowly, plus
+  constant gentle lift. Anisotropic turbulence: horizontal curl is scaled down
+  by "Side sway" and grows with age. Gentle cone spread ("Plume width").
+  Lifetime 3.5–6 s.
+4 Ambient mote: faint drifting sparkles across the whole screen.
+Motion of guided states (0–2) eases toward a moving target point, so it is
+always continuous.
+
+## Rendering pipeline (per frame)
+1. Mist buffer (half resolution): advect the previous frame (move it along the
+   wind plus a curl-noise field), let it fade, then add soft gaussian point
+   sprites for the particles.
+2. Trail buffer (full resolution, with mipmaps): advect weakly and fade
+   ("Trail length"), then draw each particle as a 1 px additive LINE from its
+   previous to its current position. This makes the silky strands. Mipmaps
+   are regenerated each frame for a cheap bloom.
+3. Composite: strands + mipmap glow + mist (modulated by fbm noise detail) +
+   body glow, then soft tone mapping (1 - exp(-x)), warm tint, vignette and
+   dither.
+   Body glow: a lung-shaped mask (canvas-drawn texture, blurred via mipmaps)
+   that brightens and expands with fill; a glowing diaphragm dome line with a
+   darker band around it so it stays readable when full; a soft abdomen shape.
+4. Sparkle points drawn additively on top (twinkling).
+Air above the mouth stays still until the exhale begins, and air inside the
+body barely moves, so nothing seems to escape during Hold.
+
+## Controls (panel hidden by default; "Controls" button top right)
+Pattern; Tint (Warm default, Ember, Frost, White); Guide text show/hide;
+Rhythm: Inhale, Hold full, Exhale, Rest empty (seconds);
+Air: Turbulence .35, Swirl detail 1.1, Evolution speed .25, Drift .05,
+Exhale force 1, Plume width .35, Side sway .3;
+Look: Particle amount 1, Trail length .7, Mist .6, Sparkles .5, Glow .8,
+Body glow .7; buttons Pause, New seed, Reset.
+
+## Decisions made so far
+- Vertical column perspective (screen = body); mouth at the exact center.
+- Exhale should look like real breath: a rising, gently widening plume, not
+  sideways swirls.
+- Nothing escapes the mouth during Hold.
+- Diaphragmatic look: a diaphragm dome that moves, lung shapes, and an abdomen
+  (not a separate circle). Lungs and belly fill together.
+- Warm tint; count up, not down; "Inhale/Exhale" wording; controls hidden.
+
+## Ideas not yet done
+Start screen and session length; Screen Wake Lock; Web Audio tones synced to
+phases; adaptive quality for older phones; reduced-motion mode; screen-reader
+phase announcements; PWA (install, offline); share/preview metadata; deploy
+to static hosting (Netlify, Vercel, Cloudflare Pages).
+```
