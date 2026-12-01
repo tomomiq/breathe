@@ -60,7 +60,7 @@ const PATTERNS={box:['Box 4·4·4·4',[4,4,4,4]],relax:['4·7·8',[4,7,8,0]],coh
 const DEF={pattern:'box',tint:'warm',guide:'on',inh:4,hin:4,exh:4,hout:4,turb:.35,scale:1.1,evolve:.25,drift:.05,force:1,width:.35,sway:.3,amount:1,trail:.7,mist:.6,sparkle:.5,glow:.8,belly:.7};
 const P={...DEF};
 const GROUPS=[
- ['Rhythm (seconds)',[['inh','Inhale',1,10,.5,'s'],['hin','Hold full',0,10,.5,'s'],['exh','Exhale',1,12,.5,'s'],['hout','Rest empty',0,10,.5,'s']]],
+ ['Rhythm (seconds)',[['inh','Inhale',1,10,.5,'s'],['hin','Hold full',0,10,.5,'s'],['exh','Exhale',1,12,.5,'s'],['hout','Hold empty',0,10,.5,'s']]],
  ['Air',[['turb','Turbulence',0,1.5,.01],['scale','Swirl detail',.3,4,.01],['evolve','Evolution speed',0,1,.01],['drift','Drift',-.5,.5,.01],['force','Exhale force',.2,2,.01],['width','Plume width',0,1,.01],['sway','Side sway',0,1,.01]]],
  ['Look',[['amount','Particle amount',.2,2,.01],['trail','Trail length',0,1,.01],['mist','Mist',0,1.5,.01],['sparkle','Sparkles',0,1.5,.01],['glow','Glow',0,2,.01],['belly','Body glow',0,2,.01]]]
 ];
@@ -172,7 +172,7 @@ let lungTex=null;const mkLung=()=>{const c=document.createElement('canvas');c.wi
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);return t;};
 
 /* ---------- breath cycle ---------- */
-const NAMES=['Inhale','Hold','Exhale','Rest'];
+const NAMES=['Inhale','Hold','Exhale','Hold'];
 const ph={i:0,p:0};
 const ease=t=>t*t*(3-2*t);
 let outAmt=0,fill=0;
