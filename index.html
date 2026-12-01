@@ -57,6 +57,8 @@ h2{font-size:12px;font-weight:600;color:#a8917b;margin:16px 0 4px}
 <div id="err">This needs WebGL2, which this browser doesn't offer.</div>
 <script>
 {
+// Set to true to bring back the Controls button and panel.
+const SHOW_CONTROLS=false;
 const PATTERNS={box:['Box 4·4·4·4',[4,4,4,4]],relax:['4·7·8',[4,7,8,0]],coherent:['Coherent 5.5',[5.5,0,5.5,0]],long:['Long exhale 4·6',[4,0,6,0]]};
 const DEF={pattern:'box',tint:'warm',guide:'on',inh:4,hin:4,exh:4,hout:4,turb:.35,scale:1.1,evolve:.25,drift:.05,force:1,width:.35,sway:.3,amount:1,trail:.7,mist:.6,sparkle:.5,glow:.8,belly:.7};
 const P={...DEF};
@@ -85,6 +87,7 @@ for(const s of ['pattern','tint','guide'])$(s).addEventListener('click',e=>{cons
 syncUI();
 $('close').onclick=()=>$('panel').classList.add('hidden');
 $('open').onclick=()=>$('panel').classList.remove('hidden');
+if(!SHOW_CONTROLS)$('open').remove();
 
 let paused=false;
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Play':'Pause';};
