@@ -5,7 +5,25 @@ A browser-based guided breathwork visual for diaphragmatic (belly) breathing.
 A warm, glowing "breath" made of silky light strands, mist and sparkles is drawn in at the mouth, fills the lungs and belly, is held, then rises out as a plume.
 Aesthetic reference: stock "wind / breath trail" vector art — soft white/warm strands with additive glow on near-black. Must feel natural and never loop.
 
-Source: one self-contained index.html (~25 KB), no libraries, no build step.
+## Files
+No libraries, no build step.
+- `index.html`: page markup and styles.
+- `breathe.js`: all the JavaScript (WebGL, particles, breath cycle). It lives in its own file because Chrome extensions refuse to run inline `<script>` code.
+- `manifest.json`: makes the folder a Chrome extension that replaces the new-tab page. Requests no permissions.
+- `fonts/`: bundled Nunito (guide word and countdown) and its licence `OFL.txt`, which must ship with the font.
+
+## Run it
+**In a browser:** open `index.html` directly.
+
+**As a Chrome new tab (unpacked, for development):**
+1. Go to `chrome://extensions` and turn on **Developer mode** (top right).
+2. Click **Load unpacked** and pick this folder.
+3. Open a new tab. If Chrome asks about the new-tab change, click **Keep it**.
+
+Notes:
+- After editing any file, click ↻ on the Breathe card in `chrome://extensions`, then open a fresh tab.
+- Unpacked extensions only run while Developer mode is on, and break if this folder moves.
+- Chrome adds a footer naming the extension on overridden new tabs. The extension can't hide it; users can, via **Customize Chrome → Footer**.
 
 ## Tech stack
 - Raw WebGL2 + vanilla JS (no Three.js). Falls back from RGBA16F render targets (EXT_color_buffer_float) to RGBA8.
@@ -45,7 +63,7 @@ so changing durations live never jumps.
 3. Composite: strands + mipmap glow + mist (modulated by fbm noise detail) + body glow, then soft tone mapping (1 - exp(-x)), warm tint, vignette and dither. Body glow: a lung-shaped mask (canvas-drawn texture, blurred via mipmaps) that brightens and expands with fill; a glowing diaphragm dome line with a darker band around it so it stays readable when full; a soft abdomen shape.
 4. Sparkle points drawn additively on top (twinkling). Air above the mouth stays still until the exhale begins, and air inside the body barely moves, so nothing seems to escape during Hold.
 
-## Controls (panel hidden by default; "Controls" button top right)
+## Controls (hidden in the MVP: set `SHOW_CONTROLS = true` at the top of `breathe.js` to bring back the "Controls" button)
 Pattern; Tint (Warm default, Ember, Frost, White); Guide text show/hide;
 Rhythm: Inhale, Hold full, Exhale, Hold empty (seconds);
 Air: Turbulence .35, Swirl detail 1.1, Evolution speed .25, Drift .05,
@@ -61,10 +79,12 @@ Body glow .7; buttons Pause, New seed, Reset.
 - Diaphragmatic look: a diaphragm dome that moves, lung shapes, and an abdomen
   (not a separate circle). Lungs and belly fill together.
 - Warm tint; count up, not down; "Inhale/Exhale" wording; controls hidden.
+- Ships as a Chrome extension that takes over the new-tab page; the animation starts on load.
+- Everything is bundled (font included), with no network requests, so it works offline and needs no permissions.
 
 ## Ideas not yet done
+Chrome Web Store release: icons (16/48/128 px), zip with only the extension files (`manifest.json`, `index.html`, `breathe.js`, `fonts/`, icons), store listing and screenshots, privacy form ("collects no data");
 Start screen and session length; Screen Wake Lock; Web Audio tones synced to
 phases; adaptive quality for older phones; reduced-motion mode; screen-reader
 phase announcements; PWA (install, offline); share/preview metadata; deploy
 to static hosting (Netlify, Vercel, Cloudflare Pages).
-```
