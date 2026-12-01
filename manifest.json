@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Breathe",
+  "version": "1.0",
+  "description": "A breathing companion on every new tab.",
+  "chrome_url_overrides": { "newtab": "index.html" }
+}
