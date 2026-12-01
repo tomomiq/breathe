@@ -220,7 +220,7 @@ function step(dt){
   wind=[P.drift,.03];outAmt+=((pi>=2?1:0)-outAmt)*(1-Math.exp(-3*dt));
   if(pi===0&&pp<.7){accIn+=1300*P.amount/(.7*D[0])*dt;while(accIn>=1){accIn--;spawnIn(pp);}}
   accAmb+=12*P.amount*dt;while(accAmb>=1){accAmb--;spawnAmb();}
-  const inRate=1/Math.max(.8,.5*D[0]),outRate=1/Math.min(2.5,Math.max(.7,.35*D[2]));
+  const inRate=1/Math.max(.8,.5*D[0]),outT=Math.min(2.5,Math.max(.7,.35*D[2]));
   const releasing=pi===2||pi===3,mh=miA.h,kd=Math.exp(-1.1*dt),f=P.scale;
   let w=0,L3=0,Mc=0,Sc=0;
   for(let i=0;i<n;i++){
@@ -229,7 +229,7 @@ function step(dt){
       if(st===0){S[i]+=dt*inRate;if(S[i]>=1){st=1;TH[i]=Math.random()*6.283;RR[i]=Math.sqrt(Math.random())*.92;REL[i]=Math.random()*.65;}else{inPath(i,S[i]);disp(GX,GY,.05*P.turb);}}
       if(st===1){if(releasing&&(pi===3||pp>=REL[i])){st=2;S[i]=0;SX[i]=x;SY[i]=y;}
         else{TH[i]+=dt*(.5+.9*sd);homePos(i);const r=(ZN[i]?.006:.01)+.012*sd;GX+=Math.cos(TH[i])*r;GY+=Math.sin(TH[i])*r;if(!ZN[i])GX+=Math.sin(T*2+HY[i]*6)*.008;disp(GX,GY,(ZN[i]?.015:.02)*P.turb);}}
-      if(st===2){S[i]+=dt*outRate;if(S[i]>=1){st=3;AGE[i]=0;const a=Math.PI/2+gauss()*(.08+.5*P.width),sp=(.45+.6*Math.random())*P.force;JX[i]=Math.cos(a)*sp;JY[i]=Math.sin(a)*sp;LIFE[i]=3.5+Math.random()*2.5;}
+      if(st===2){S[i]+=dt/(.35+(outT-.35)*REL[i]/.65);if(S[i]>=1){st=3;AGE[i]=0;const a=Math.PI/2+gauss()*(.08+.5*P.width),sp=(.45+.6*Math.random())*P.force;JX[i]=Math.cos(a)*sp;JY[i]=Math.sin(a)*sp;LIFE[i]=3.5+Math.random()*2.5;}
         else{outPath(i,S[i]);disp(GX,GY,.04*P.turb);}}
       if(st<=2){const k=1-Math.exp(-(st===1?3:10)*dt);nx=x+(GX-x)*k;ny=y+(GY-y)*k;fade=Math.min(1,age*3);if(age>90)continue;}
     }
