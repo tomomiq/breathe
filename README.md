@@ -25,6 +25,26 @@ Notes:
 - Unpacked extensions only run while Developer mode is on, and break if this folder moves.
 - Chrome adds a footer naming the extension on overridden new tabs. The extension can't hide it; users can, via **Customize Chrome → Footer**.
 
+## Install it on your Chrome (no Chrome Web Store needed)
+1. **Download it.** On this page, click the green **Code** button, then **Download ZIP**. (Or use a zip someone sent you.)
+2. **Unzip it** into a folder you won't move or delete, for example `Documents/breathe`. Chrome reads the extension from this folder every time you open a tab.
+3. **Load it in Chrome.**
+   1. Go to `chrome://extensions`.
+   2. Turn on **Developer mode** (top right).
+   3. Click **Load unpacked** and pick the folder that has `manifest.json` directly inside it. From GitHub's zip, that's the `breathe-main` folder.
+4. **Open a new tab.** If Chrome asks whether to keep the new-tab change, click **Keep it**.
+
+Good to know:
+- **Developer mode must stay on.** If you turn it off, Chrome disables the extension.
+- **Updates aren't automatic.** To get a newer version, download it again, replace the files in your folder, then click ↻ on the Breathe card in `chrome://extensions`.
+- **Hide Chrome's footer:** Chrome adds a bar naming the extension at the bottom of new tabs. You can turn it off via **Customize Chrome → Footer**.
+- **On a work laptop?** Your IT may have disabled Developer mode. If the toggle is greyed out, this way of installing won't work for you.
+
+To send someone just the extension files instead of the whole repo, run this from the project folder:
+```bash
+zip -r ~/Desktop/breathe.zip manifest.json index.html breathe.js fonts
+```
+
 ## Tech stack
 - Raw WebGL2 + vanilla JS (no Three.js). Falls back from RGBA16F render targets (EXT_color_buffer_float) to RGBA8.
 - CPU particle simulation (up to 7000 particles) driven by 3D simplex noise. Organic motion uses curl noise: the curl of a noise potential, which gives
