@@ -71,11 +71,11 @@ so changing durations live never jumps.
 - Guide text at the bottom: phase word (Inhale / Hold / Exhale / Hold), a number that COUNTS UP each second (1..N), and a thin progress bar.
 
 ## Particle states
-0 Drawn in: spawned around the mouth during the first 70% of the inhale. Curves inward to M (random bow), descends to the trachea split, then travels to its home point. 42% go to the belly, 29% to each lung.
-1 Pooled: sits at its home point (scaled live by fill), with a tiny circular micro-orbit plus noise wobble. Released at a random moment in the first 65% of the exhale (everything left is released at the second Hold).
-2 Rising: travels back to the center line and up to the mouth.
+0. Drawn in: spawned around the mouth during the first 70% of the inhale. Curves inward to M (random bow), descends to the trachea split, then travels to its home point. 42% go to the belly, 29% to each lung.
+1. Pooled: sits at its home point (scaled live by fill), with a tiny circular micro-orbit plus noise wobble. Released at a random moment in the first 65% of the exhale (everything left is released at the second Hold).
+2. Rising: travels back to the center line and up to the mouth.
 3 Plume: free particle leaving the mouth. Upward jet that decays slowly, plus constant gentle lift. Anisotropic turbulence: horizontal curl is scaled down by "Side sway" and grows with age. Gentle cone spread ("Plume width"). Lifetime 3.5–6 s.
-4 Ambient mote: faint drifting sparkles across the whole screen. Motion of guided states (0–2) eases toward a moving target point, so it is always continuous.
+4. Ambient mote: faint drifting sparkles across the whole screen. Motion of guided states (0–2) eases toward a moving target point, so it is always continuous.
 
 ## Rendering pipeline (per frame)
 1. Mist buffer (half resolution): advect the previous frame (move it along the wind plus a curl-noise field), let it fade, then add soft gaussian point sprites for the particles.
@@ -84,12 +84,12 @@ so changing durations live never jumps.
 4. Sparkle points drawn additively on top (twinkling). Air above the mouth stays still until the exhale begins, and air inside the body barely moves, so nothing seems to escape during Hold.
 
 ## Controls (hidden in the MVP: set `SHOW_CONTROLS = true` at the top of `breathe.js` to bring back the "Controls" button)
-Pattern; Tint (Warm default, Ember, Frost, White); Guide text show/hide;
-Rhythm: Inhale, Hold full, Exhale, Hold empty (seconds);
-Air: Turbulence .35, Swirl detail 1.1, Evolution speed .25, Drift .05,
-Exhale force 1, Plume width .35, Side sway .3;
-Look: Particle amount 1, Trail length .7, Mist .6, Sparkles .5, Glow .8,
-Body glow .7; buttons Pause, New seed, Reset.
+* Pattern; Tint (Warm default, Ember, Frost, White); Guide text show/hide;
+* Rhythm: Inhale, Hold full, Exhale, Hold empty (seconds);
+* Air: Turbulence .35, Swirl detail 1.1, Evolution speed .25, Drift .05,
+* Exhale force 1, Plume width .35, Side sway .3;
+* Look: Particle amount 1, Trail length .7, Mist .6, Sparkles .5, Glow .8,
+* Body glow .7; buttons Pause, New seed, Reset.
 
 ## Decisions made so far
 - Vertical column perspective (screen = body); mouth at the exact center.
@@ -103,8 +103,6 @@ Body glow .7; buttons Pause, New seed, Reset.
 - Everything is bundled (font included), with no network requests, so it works offline and needs no permissions.
 
 ## Ideas not yet done
-Chrome Web Store release: icons (16/48/128 px), zip with only the extension files (`manifest.json`, `index.html`, `breathe.js`, `fonts/`, icons), store listing and screenshots, privacy form ("collects no data");
-Start screen and session length; Screen Wake Lock; Web Audio tones synced to
-phases; adaptive quality for older phones; reduced-motion mode; screen-reader
-phase announcements; PWA (install, offline); share/preview metadata; deploy
-to static hosting (Netlify, Vercel, Cloudflare Pages).
+* Chrome Web Store release: icons (16/48/128 px), zip with only the extension files (`manifest.json`, `index.html`, `breathe.js`, `fonts/`, icons), store listing and screenshots, privacy form ("collects no data")
+* PWA (install, offline); share/preview metadata; deploy to static hosting (Netlify, Vercel, Cloudflare Pages)
+* Mobile? 
