@@ -31,7 +31,7 @@ Notes:
 3. **Load it in Chrome.**
    1. Go to `chrome://extensions`.
    2. Turn on **Developer mode** (top right).
-   3. Click **Load unpacked** and pick the folder that has `manifest.json` directly inside it. From GitHub's zip, that's the `breathe-main` folder.
+   3. Click **Load unpacked** and pick the folder that has `manifest.json` directly inside it. From GitHub's zip, that's the `breathe-chrome-extension-main` folder.
 4. **Open a new tab.** If Chrome asks whether to keep the new-tab change, click **Keep it**.
 
 Good to know:
