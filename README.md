@@ -13,6 +13,9 @@ No libraries, no build step.
 - `fonts/`: bundled Nunito (guide word and countdown) and its licence `OFL.txt`, which must ship with the font.
 
 ## Run it
+**Online:** https://tomomiq.github.io/breathe-chrome-extension/
+It's served by GitHub Pages from the `main` branch, so every push to `main` updates it within a minute or two.
+
 **In a browser:** open `index.html` directly.
 
 **As a Chrome new tab (unpacked, for development):**
